@@ -1,4 +1,10 @@
-# Wiki for Source Bots Development
+# Source Bots
 
-Information/documentation will be found here about the different aspects of the kit/software that we use.
-It will be updated regularly with the latest information...
+## What are we?
+SourceBots is an organisation based in Southampton which runs robotics competitions. We currently only run the 'Smallpeice Computing and Microelectronics' course. Currently we are developing kits for this event.
+
+## How do the kits work?
+Currently our kit comprises of:
+- 1 Raspberry Pi for logic control
+- 1 'Student Robotics' Power board
+- TODO.
