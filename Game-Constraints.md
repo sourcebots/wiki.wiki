@@ -6,6 +6,7 @@
 - assume vision works
 - game objects need to support vision tags
 - must be fair
+- up to 50cm x 50cm robots
 
 ## Recommendations
 
