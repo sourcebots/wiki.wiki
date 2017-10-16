@@ -5,6 +5,7 @@
 - 2-5 minute rounds (usually this is 3 😉)
 - assume vision works
 - game objects need to support vision tags
+- must be fair
 
 ## Recommendations
 
