@@ -1,4 +1,5 @@
 * [Home](Home)
+* [Branding](Branding)
 * How we work?
   * [Slack](Slack)
   * [Trello](Trello)
