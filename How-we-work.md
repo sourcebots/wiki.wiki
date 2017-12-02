@@ -19,7 +19,7 @@ We [use Trello][trello] to organise what needs doing. There are currently three 
 * [SB2018][sb2018-board]
 
 
-# Google Calendar
+# Calendar
 
 We have a [google calendar][calendar] for keeping track of when things are happening
 
