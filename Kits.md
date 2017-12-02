@@ -6,3 +6,9 @@ Currently our kit comprises of:
 - 1 Arduino uno
     - with a servo control and IO hat
 
+
+[power hardware]:
+[power software]:
+[motor hardware]:
+[motor software]:
+
