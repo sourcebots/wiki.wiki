@@ -4,7 +4,7 @@
 
 SourceBots is an organisation based in Southampton which runs robotics competitions. We currently only run the 'Smallpeice Computing and Microelectronics' course. Currently we are developing kits for this event.
 
-## How we work?
+## How can I get involved?
 
 You can find more information on the [how we work](how-we-work) page.
 
