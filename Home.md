@@ -9,9 +9,8 @@ SourceBots is an organisation based in Southampton which runs robotics competiti
 You can find more information on the [how we work](how-we-work) page.
 
 ## How do the kits work?
-Currently our kit comprises of:
-- 1 Raspberry Pi for logic control
-- 1 'Student Robotics' Power board
-- TODO.
+
+Take a look at the [kits][kits] page.
 
 [how-we-work]: How-we-work
+[kits]: Kits
