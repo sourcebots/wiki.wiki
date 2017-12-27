@@ -5,3 +5,7 @@ The Raspberry Pi delegates some tasks to a few other units:
 * A custom [[power distribution board|Power board]], which monitors the power used by the robot and provides a number of safety features.
 * A custom [[motor controller board|Motor board]], which enables bidirectional control of up to two brushed DC motors.
 * A [["servo assembly"|Servo assembly]], formed of an Arduino Uno plus a shield for driving servo motors.
+
+## To do
+
+* Other kit parts e.g. battery, charger, webcam, USB hub
