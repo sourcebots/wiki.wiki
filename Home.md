@@ -11,10 +11,10 @@ We also participate in smaller, local outreach events at the University of South
 
 ## How can I get involved?
 
-You can find more information on the [how we work](How-we-work) page.
+You can find more information on the [[how we work|How we work]] page.
 
 ## How do the kits work?
 
-Take a look at the [kits](Kits) page.
+Take a look at the [[kits|Kit]] page.
 
 [science-engineering-day]: https://www.southampton.ac.uk/per/university/festival/science-and-engineering-day.page
