@@ -17,4 +17,3 @@ Our power boards were [[manufactured|Electronics manufacturing]] in Spring 2017.
 [sr-pb]: https://studentrobotics.org/docs/kit/power_board
 [hardware]: https://github.com/sourcebots/power-v4-hw
 [firmware]: https://github.com/sourcebots/power-v4-fw
-[dirty-pcbs]: https://dirtypcbs.com/
