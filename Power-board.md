@@ -4,13 +4,13 @@ Our power boards were [[manufactured|Electronics manufacturing]] in Spring 2017.
 
 ## Useful links
 
-* [Schematic PDF][sr-schem] (hosted by SR, still valid unless we change the design)
+* [Schematic PDF][schematic]
 * [Hardware designs][hardware] (schematic, PCB and plastic case)
 * [Firmware source code][firmware]
 
 ## How does it work?
 
-It is helpful to have a copy of the [schematic][sr-schem] handy when reading this section.
+It is helpful to have a copy of the [schematic][schematic] handy when reading this section.
 
 ### Schematic page 2: the 12V supply
 
@@ -73,6 +73,6 @@ Note: the so-called "12V" supply is just the battery voltage, and therefore can 
 
 [sr]: https://studentrobotics.org/
 [sr-pb]: https://studentrobotics.org/docs/kit/power_board
-[sr-schem]: https://studentrobotics.org/docs/resources/kit/power-schematic.pdf
+[schematic]: http://docs.sourcebots.co.uk/docs/power-schematic.pdf
 [hardware]: https://github.com/sourcebots/power-v4-hw
 [firmware]: https://github.com/sourcebots/power-v4-fw
