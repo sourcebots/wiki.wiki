@@ -32,14 +32,16 @@ Note: the so-called "12V" supply is just the battery voltage, and therefore can 
     * The body diode creates a forward voltage drop of 1.0V, meaning it is relatively inefficient at conduction. However the current passed by it is is sufficient for R5 and D2 to pull the gates of the MOSFETs sufficiently above the threshold voltage to form a channel in the MOSFETs (i.e. turn them on).
     * This channel is a much better conductor, with resistance in the range of milliohms.
   * Under reverse polarity, the MOSFET body diodes are reverse-biased and the gates are not held above the threshold voltages, so no current may flow.
-* Current sense on the 12V supply:
+* Current sense:
   * The full battery current is passed through a parallel combination of the resistors R1 and R2.
-  * The voltage across these resistors is fed to an INA219 current sense amplifier ([datasheet][INA219]).
+  * The voltage across these resistors is fed to an INA219 current/power sensor ([datasheet][INA219]).
+  * The INA219 provides a digital output, communicating the measurements to the microcontroller over [I²C][I2C].
 * After passing through all of these protective circuits, the current from the battery is distributed across the 12V supply rail, named `VBATT` in the schematic.
 
 [IRFH5301]: https://www.infineon.com/dgdl/irfh5301pbf.pdf?fileId=5546d462533600a40153561b477b1ebe
 [PESD5Z12]: https://assets.nexperia.com/documents/data-sheet/PESD5ZX_SER.pdf
 [INA219]: http://www.ti.com/lit/ds/symlink/ina219.pdf
+[I2C]: https://en.wikipedia.org/wiki/I%C2%B2C
 
 ## To do
 
