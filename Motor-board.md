@@ -4,6 +4,7 @@ Our motor boards were [[manufactured|Electronics manufacturing]] in Spring 2017.
 
 ## Useful links
 
+* [User-facing docs][docs]
 * [Schematic PDF][schematic]
 * [Hardware designs][hardware] (schematic, PCB and plastic case)
 * [Firmware source code][firmware]
@@ -17,6 +18,7 @@ Our motor boards were [[manufactured|Electronics manufacturing]] in Spring 2017.
 
 [sr]: https://studentrobotics.org/
 [sr-mb]: https://studentrobotics.org/docs/kit/motor_board
+[docs]: http://docs.sourcebots.co.uk/kit/motor-board/
 [schematic]: http://docs.sourcebots.co.uk/docs/motor-schematic.pdf
 [hardware]: https://github.com/sourcebots/motor-v4-hw
 [firmware]: https://github.com/sourcebots/motor-v4-fw
