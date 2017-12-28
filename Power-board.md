@@ -55,7 +55,7 @@ Note: the so-called "12V" supply is just the battery voltage, and therefore can 
 * 5V supply:
   * Similarly, a regulated 5V supply is derived from `VBATT` (not `VBATTSW`) using a buck converted, this time using a TPS54327 ([datasheet][TPS54327]).
   * The 5V supply is turned on only when directed to do so by the microcontroller (the `5VEN` signal).
-  * The 5V supply is not used within the board, but is exposed on two 3.81mm CamCons.
+  * The 5V supply is not used within the board, but is exposed on two 3.81mm [[Camcons]].
     * In typical usage within our kit, this supply powers the Raspberry Pi (and thus all of its USB-connected devices e.g. webcam, arduino), and the servo shield.
   * TODO: current limit
 
