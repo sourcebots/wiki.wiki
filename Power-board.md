@@ -12,7 +12,7 @@ Our power boards were [[manufactured|Electronics manufacturing]] in Spring 2017.
 
 It is helpful to have a copy of the [schematic][sr-schem] handy when reading this section.
 
-### 12V supply (schematic page 2)
+### Schematic page 2: the 12V supply
 
 Note: the so-called "12V" supply is just the battery voltage, and therefore can actually range between 9.0V and 12.6V depending on the level of charge of the battery.
 
@@ -43,9 +43,30 @@ Note: the so-called "12V" supply is just the battery voltage, and therefore can 
 [INA219]: http://www.ti.com/lit/ds/symlink/ina219.pdf
 [I2C]: https://en.wikipedia.org/wiki/I%C2%B2C
 
+### Schematic page 3: the 3.3V and 5V supplies
+
+* `VBATT` is fed through the internal and external power switches (in series) to produce the `VBATTSW` net.
+  * This means `VBATT` is high even when the robot is "switched off", so long as a battery is plugged in.
+* 3.3V supply:
+  * A regulated 3.3V supply is derived from `VBATTSW` using a [buck converter][buck-converter] based around U2, a TPS62125 IC ([datasheet][TPS62125]).
+  * The 3.3V regulator is turned on when the battery voltage rises above a threshold of 11.1V, and turned off when it falls below 9.6V.
+    * A detailed explanation of how and why this is implemented is presented inline in the schematic.
+  * The 3.3V supply powers the microcontroller and associated digital circuitry, and is not exposed as an output of the board.
+* 5V supply:
+  * Similarly, a regulated 5V supply is derived from `VBATT` (not `VBATTSW`) using a buck converted, this time using a TPS54327 ([datasheet][TPS54327]).
+  * The 5V supply is turned on only when directed to do so by the microcontroller (the `5VEN` signal).
+  * The 5V supply is not used within the board, but is exposed on two 3.81mm CamCons.
+    * In typical usage within our kit, this supply powers the Raspberry Pi (and thus all of its USB-connected devices e.g. webcam, arduino), and the servo shield.
+  * TODO: current limit
+
+[buck-converter]: https://en.wikipedia.org/wiki/Buck_converter
+[TPS62125]: http://www.ti.com/lit/ds/symlink/tps62125.pdf
+[TPS54327]: http://www.ti.com/lit/ds/symlink/tps54327.pdf
+
 ## To do
 
 * What job(s) does this board serve in the kit?
+* What connectors/LEDs/notable features does it provide?
 * How does this board behave in practice? (e.g. what failure conditions does it detect and how does it notify the user of them?)
 * How does the board work?
 
