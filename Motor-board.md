@@ -12,6 +12,7 @@ Our motor boards were [[manufactured|Electronics manufacturing]] in Spring 2017.
 * What job(s) does this board serve in the kit?
 * How does this board behave in practice? (e.g. what do the various LEDs signify?)
 * How does the board work?
+* Bill of materials and assembly info
 
 [sr]: https://studentrobotics.org/
 [sr-mb]: https://studentrobotics.org/docs/kit/motor_board
