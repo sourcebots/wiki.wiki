@@ -4,8 +4,42 @@ Our power boards were [[manufactured|Electronics manufacturing]] in Spring 2017.
 
 ## Useful links
 
+* [Schematic PDF][sr-schem] (hosted by SR, still valid unless we change the design)
 * [Hardware designs][hardware] (schematic, PCB and plastic case)
 * [Firmware source code][firmware]
+
+## How does it work?
+
+It is helpful to have a copy of the [schematic][sr-schem] handy when reading this section.
+
+### 12V supply
+
+Note: the so-called "12V" supply is just the battery voltage, and therefore can actually range between 9.0V and 12.6V depending on the level of charge of the battery.
+
+* Power source: a three-cell lithium polymer [[battery|Battery]].
+  * Voltage is nominally 11.1V, but can vary between 9.0V and 12.6V depending on the charge level.
+  * Battery can supply 44A continuous, 66A peak.
+* Battery cable:
+  * One end is bolted to the power board at connectors J1 (positive) and J3 (negative).
+  * Other end presents a male XT60 connector, to which a replaceable battery can be connected.
+* 40A fuse (F1):
+  * This is not user-replaceable, but is serviceable by us.
+  * This exists as a hard fallback to the 30A current limit enforced by the firmware, and as such rarely fails.
+* Reverse polarity protection:
+  * Consists of the parallel n-channel MOSFETs Q1 and Q2 ([IRFH5301 datasheet][IRFH5301]), the Zener diode D2 ([PESD5Z12 datasheet][PESD5Z12]) and the resistor R5.
+  * Under normal polarity, current flows through Q1/Q2 from source (pins 1-3) to drain (pins 5-8).
+    * This current flow is initially through the implicit body diode of each MOSFET, the anode of which is the MOSFET's source and the cathode is the MOSFET's drain.
+    * The body diode creates a forward voltage drop of 1.0V, meaning it is relatively inefficient at conduction. However the current passed by it is is sufficient for R5 and D2 to pull the gates of the MOSFETs sufficiently above the threshold voltage to form a channel in the MOSFETs (i.e. turn them on).
+    * This channel is a much better conductor, with resistance in the range of milliohms.
+  * Under reverse polarity, the MOSFET body diodes are reverse-biased and the gates are not held above the threshold voltages, so no current may flow.
+* Current sense on the 12V supply:
+  * The full battery current is passed through a parallel combination of the resistors R1 and R2.
+  * The voltage across these resistors is fed to an INA219 current sense amplifier ([datasheet][INA219]).
+* After passing through all of these protective circuits, the current from the battery is distributed across the 12V supply rail, named `VBATT` in the schematic.
+
+[IRFH5301]: https://www.infineon.com/dgdl/irfh5301pbf.pdf?fileId=5546d462533600a40153561b477b1ebe
+[PESD5Z12]: https://assets.nexperia.com/documents/data-sheet/PESD5ZX_SER.pdf
+[INA219]: http://www.ti.com/lit/ds/symlink/ina219.pdf
 
 ## To do
 
@@ -15,5 +49,6 @@ Our power boards were [[manufactured|Electronics manufacturing]] in Spring 2017.
 
 [sr]: https://studentrobotics.org/
 [sr-pb]: https://studentrobotics.org/docs/kit/power_board
+[sr-schem]: https://studentrobotics.org/docs/resources/kit/power-schematic.pdf
 [hardware]: https://github.com/sourcebots/power-v4-hw
 [firmware]: https://github.com/sourcebots/power-v4-fw
