@@ -69,6 +69,7 @@ Note: the so-called "12V" supply is just the battery voltage, and therefore can 
 * What connectors/LEDs/notable features does it provide?
 * How does this board behave in practice? (e.g. what failure conditions does it detect and how does it notify the user of them?)
 * How does the board work?
+* Bill of materials and assembly info
 
 [sr]: https://studentrobotics.org/
 [sr-pb]: https://studentrobotics.org/docs/kit/power_board
