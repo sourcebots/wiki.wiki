@@ -12,7 +12,7 @@ Our power boards were [[manufactured|Electronics manufacturing]] in Spring 2017.
 
 It is helpful to have a copy of the [schematic][sr-schem] handy when reading this section.
 
-### 12V supply
+### 12V supply (schematic page 2)
 
 Note: the so-called "12V" supply is just the battery voltage, and therefore can actually range between 9.0V and 12.6V depending on the level of charge of the battery.
 
