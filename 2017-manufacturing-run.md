@@ -1,0 +1,1 @@
+In preparation for [[Smallpeice 2017]] we manufactured 15 [[power boards|Power board]] and 15 [[motor boards|Motor board]].
