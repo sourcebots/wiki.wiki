@@ -18,7 +18,7 @@ Useful links:
 
 The canonical bill of materials is that provided by the [designer of the boards][sr]. This is available as [`pbv4b_bom.xls`][pb-upstream-bom] in the [power board hardware repository][pb-hw-repo], and [`bom.xls`][mb-upstream-bom] in the [motor board hardware repository][mb-hw-repo].
 
-The bills of materials for the two boards were combined into a single list, as this purchasing and organising the components easier. Components which were unavailable, no longer manufactured or unnecessarily expensive were replaced with currently available or cheaper alternatives. Each type of component was given a reference number (often labelled as "SB BOM #") for easy identification.
+The bills of materials for the two boards were combined into a single list, as this made purchasing and organising the components easier. Components which were unavailable, no longer manufactured or unnecessarily expensive were replaced with currently available or cheaper alternatives. Each type of component was given a reference number (often labelled as "SB BOM #") for easy identification.
 
 Components were to be purchased from four UK suppliers: [Farnell][farnell], [Mouser][mouser], [Digikey][digikey] and [Radio Spares][rs]. As the vast majority of the components were to be bought from Farnell, we successfully applied to their [sponsorship programme][farnell-sponsor], receiving all required parts from this supplier at no cost. The remaining few components were bought from the other suppliers through the university.
 
