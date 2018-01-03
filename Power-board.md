@@ -9,9 +9,39 @@ Our power boards were [[manufactured|Electronics manufacturing]] in Spring 2017.
 * [Hardware designs][hardware] (schematic, PCB and plastic case)
 * [Firmware source code][firmware]
 
-## How to upload the firmware onto the board
+## How to compile and upload the firmware onto the board
 
+1. Obtain and compile the [firmware][firmware].
+  * `git clone --recursive git@github.com:sourcebots/power-v4-fw.git`
+  * `cd power-v4-fw`
+  * `make`
+  * This should produce a file named `pbv4.bin`.
+1. Plug a USB-to-serial cable into the 6-pin header in the corner of the board, and into your computer.
+  * See the [pinout](#Serial-port-pinout) below.
+  * Check that a serial device (e.g. `/dev/ttyUSB0`) appears when you plug the cable in.
+1. Install [stm32flash][stm32flash].
+1. Use the `pbv4-flash-fw` script from the [tools repo][tools] to flash the firmware onto the board.
+  * `git clone --recursive git@github.com:sourcebots/tools.git`
+  * `tools/bin/pbv4-flash-fw /dev/ttyUSB0 PBV4_BIN SERIALNUMBER`
+    * Replace `PBV4_BIN` with the path to `pbv4.bin` that you compiled in the first step.
+    * Replace `SERIALNUMBER` with the board's serial number.
 
+[stm32flash]: https://sourceforge.net/p/stm32flash/wiki/Home/
+
+### Serial port pinout
+
+The mapping of pin numbers to signal names for the 6-pin programming header in the corner of the board is given below. If you are using a [C232HM][c232hm] USB-to-serial cable, the colour of the breakout wires corresponding to each signal is also listed.
+
+| Pin number | Pin location          | Signal                 | [C232HM][c232hm] wire |
+|------------|-----------------------|------------------------|-----------------------|
+| 1          | in corner of board    | ground                 | black                 |
+| 2          |                       | `CTS`                  | brown                 |
+| 3          |                       | no connection          | red (optional)        |
+| 4          |                       | board `RX` / host `TX` | orange                |
+| 5          |                       | board `TX` / host `RX` | yellow                |
+| 6          | next to the L1 socket | `RTS` (`BOOT0`)        | green                 |
+
+[c232hm]: http://www.ftdichip.com/Products/Cables/USBMPSSE.htm
 
 ## How the board works
 
@@ -102,3 +132,4 @@ TODO
 [schematic]: http://docs.sourcebots.co.uk/docs/power-schematic.pdf
 [hardware]: https://github.com/sourcebots/power-v4-hw
 [firmware]: https://github.com/sourcebots/power-v4-fw
+[tools]: https://github.com/sourcebots/tools
