@@ -9,7 +9,11 @@ Our power boards were [[manufactured|Electronics manufacturing]] in Spring 2017.
 * [Hardware designs][hardware] (schematic, PCB and plastic case)
 * [Firmware source code][firmware]
 
-## How does it work?
+## How to upload the firmware onto the board
+
+
+
+## How the board works
 
 It is helpful to have a copy of the [schematic][schematic] handy when reading this section.
 
@@ -54,15 +58,35 @@ Note: the so-called "12V" supply is just the battery voltage, and therefore can 
     * A detailed explanation of how and why this is implemented is presented inline in the schematic.
   * The 3.3V supply powers the microcontroller and associated digital circuitry, and is not exposed as an output of the board.
 * 5V supply:
-  * Similarly, a regulated 5V supply is derived from `VBATT` (not `VBATTSW`) using a buck converted, this time using a TPS54327 ([datasheet][TPS54327]).
+  * Similarly, a regulated 5V supply is derived from `VBATT` (not `VBATTSW`) using a buck converter, this time using a TPS54327 ([datasheet][TPS54327]).
   * The 5V supply is turned on only when directed to do so by the microcontroller (the `5VEN` signal).
   * The 5V supply is not used within the board, but is exposed on two 3.81mm [[Camcons]].
     * In typical usage within our kit, this supply powers the Raspberry Pi (and thus all of its USB-connected devices e.g. webcam, arduino), and the servo shield.
-  * TODO: current limit
+  * Another INA219 (U4) is used to measure the total current through the 5V connectors.
 
 [buck-converter]: https://en.wikipedia.org/wiki/Buck_converter
 [TPS62125]: http://www.ti.com/lit/ds/symlink/tps62125.pdf
 [TPS54327]: http://www.ti.com/lit/ds/symlink/tps54327.pdf
+
+### Schematic page 4: 12V power outputs
+
+* The 12V power outputs are switched by four VND5012 dual-channel power MOSFETs.
+* Each of the four low-current 12V outputs is driven by one of the two channels in a VND5012.
+* Each of the two high-current 12V outputs is driven by both channels of a VND5012 connected in parallel.
+* The `OUT{H0,H1,L0,L1,L2,L3}EN` signals control whether each output is connected to or disconnected from the `VBATT` rail.
+* The VND5012s have built-in current measurement, in the form of an analogue output per channel. An additional signal `CS_DIS` controls whether these outputs are driven or tri-stated by the VND5012.
+  * To save pins on the microcontroller, the current sense signals from the four VND5012s are multiplexed in time.
+  * Each VND5012 has its `CS_DIS` pin connected to a digital output of the microcontroller. At any time, one of the four `CS_DIS` pin is low (enabling the corresponding IC's current output) while the other three are high.
+  * The [`current_sense_poll`][fw-current_sense_poll] function, [called frequently][fw-current_sense_poll-call] as part of the microcontroller's main loop, switches to activating the next `CS_DIS`.
+  * The `CS0` and `CS1` pins are shared between the 4 VND5012s, but because only one `CS_DIS` is held low at a time, there is no contention on these pins.
+  * `CS0` and `CS1` are wired to ADC inputs `PA0` and `PA1` on the microcontroller.
+
+[fw-current_sense_poll]: https://github.com/sourcebots/power-v4-fw/blob/2795f9bd390fe409986ee1642762408a8a98edc8/output.c#L97
+[fw-current_sense_poll-call]: https://github.com/sourcebots/power-v4-fw/blob/2795f9bd390fe409986ee1642762408a8a98edc8/main.c#L262
+
+### Schematic page 5: microcontroller
+
+TODO
 
 ## To do
 
