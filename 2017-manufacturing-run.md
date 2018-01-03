@@ -28,11 +28,11 @@ Each bag of components is labelled with its SB BOM #. As of December 2017, spare
 
 Board assembly was divided into the following stages:
 
-* Solder pasting
-* Pick-and-place machine
-* Hand placement
-* Reflow
-* Press-fit connector mounting (power board only)
+* Application of solder paste to the board's pads
+* Automatic placement of some SMD components using the pick-and-place machine 
+* Hand placement of the remaining components
+* Reflow oven
+* Mounting of press-fit connectors (power board only)
 * Through-hole soldering
 
 The pick-and-place machine and reflow oven are located in the electronics makerspace (16/1003) at the University of Southampton. Access to and operation of this equipment was organised by laboratory staff Jeff Hooker and Simon White.
