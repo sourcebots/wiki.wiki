@@ -12,19 +12,19 @@ Our power boards were [[manufactured|Electronics manufacturing]] in Spring 2017.
 ## How to compile and upload the firmware onto the board
 
 1. Obtain and compile the [firmware][firmware].
-  * `git clone --recursive git@github.com:sourcebots/power-v4-fw.git`
-  * `cd power-v4-fw`
-  * `make`
-  * This should produce a file named `pbv4.bin`.
+    * `git clone --recursive git@github.com:sourcebots/power-v4-fw.git`
+    * `cd power-v4-fw`
+    * `make`
+    * This should produce a file named `pbv4.bin`.
 1. Plug a USB-to-serial cable into the 6-pin header in the corner of the board, and into your computer.
-  * See the [pinout](#Serial-port-pinout) below.
-  * Check that a serial device (e.g. `/dev/ttyUSB0`) appears when you plug the cable in.
+    * See the [pinout](#Serial-port-pinout) below.
+    * Check that a serial device (e.g. `/dev/ttyUSB0`) appears when you plug the cable in.
 1. Install [stm32flash][stm32flash].
 1. Use the `pbv4-flash-fw` script from the [tools repo][tools] to flash the firmware onto the board.
-  * `git clone --recursive git@github.com:sourcebots/tools.git`
-  * `tools/bin/pbv4-flash-fw /dev/ttyUSB0 PBV4_BIN SERIALNUMBER`
-    * Replace `PBV4_BIN` with the path to `pbv4.bin` that you compiled in the first step.
-    * Replace `SERIALNUMBER` with the board's serial number.
+    * `git clone --recursive git@github.com:sourcebots/tools.git`
+    * `tools/bin/pbv4-flash-fw /dev/ttyUSB0 PBV4_BIN SERIALNUMBER`
+        * Replace `PBV4_BIN` with the path to `pbv4.bin` that you compiled in the first step.
+        * Replace `SERIALNUMBER` with the board's serial number.
 
 [stm32flash]: https://sourceforge.net/p/stm32flash/wiki/Home/
 
