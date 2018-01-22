@@ -9,6 +9,12 @@ Our power boards were [[manufactured|Electronics manufacturing]] in Spring 2017.
 * [Hardware designs][hardware] (schematic, PCB and plastic case)
 * [Firmware source code][firmware]
 
+## Status LEDs
+
+The power board has 9 LEDs that indicate the status of the board's subsystems. Each LED is 
+
+* Power/flat (DS1)
+
 ## How to compile and upload the firmware onto the board
 
 1. Obtain and compile the [firmware][firmware].
