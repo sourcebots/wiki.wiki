@@ -11,9 +11,31 @@ Our power boards were [[manufactured|Electronics manufacturing]] in Spring 2017.
 
 ## Status LEDs
 
-The power board has 9 LEDs that indicate the status of the board's subsystems. Each LED is 
+The power board has 9 LEDs that indicate the status of the board's subsystems.
 
-* Power/flat (DS1)
+* PWR|FLAT (DS1)
+  * Off: 3.3V rail unpowered
+  * Green: 3.3V rail powered 
+  * Flashing orange and green: battery undervoltage detection tripped
+    * Controlled by [`check_batt_undervolt`](https://github.com/sourcebots/power-v4-fw/blob/2795f9bd390fe409986ee1642762408a8a98edc8/main.c#L135).
+* 5V (DS2)
+  * Off: 5V rail unpowered
+  * Green: 5V rail powered
+* H0, H1, L0, L1, L2, L3 (DS3, DS4, DS5, DS6, DS7, DS8 respectively)
+  * Off: corresponding power output is unpowered
+  * On: corresponding power output is powered
+* RUN|ERROR (DS9)
+  * Off: board is either unpowered, initialising, or in an undervoltage or overcurrent alarm state
+    * If unpowered, PWR|FLAT will also be off.
+    * If in an undervoltage state, PWR|FLAT should also be flashing orange and green.
+    * If in an overcurrent state, the buzzer should also be beeping.
+    * Otherwise we can assume the board got stuck during initialisation, somehow.
+  * Orange: initialisation complete, no USB connection or bus is reset
+    * Both the green (RUN) and red (ERROR) elements are switched on in [`main`](https://github.com/sourcebots/power-v4-fw/blob/2795f9bd390fe409986ee1642762408a8a98edc8/main.c#L257) once `init` finishes.
+  * Green: USB connected
+    * The red (ERROR) element is switched off by [`set_config_cb`](https://github.com/sourcebots/power-v4-fw/blob/2795f9bd390fe409986ee1642762408a8a98edc8/pbusb.c#L322), leaving only the green (RUN) element on. `set_config_cb` is a callback that is called by low-level USB code as part of establishing a USB connection.
+    * ERROR is switched back on if the USB bus is reset (i.e. USB disconnect), by [`usb_reset_callback`](https://github.com/sourcebots/power-v4-fw/blob/2795f9bd390fe409986ee1642762408a8a98edc8/main.c#L225).
+  * Note that this LED can be controlled remotely - typically it is set to blink green while waiting for the user to press the start button
 
 ## How to compile and upload the firmware onto the board
 
