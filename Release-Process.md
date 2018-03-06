@@ -1,0 +1,13 @@
+Read all of this before attempting to do a release!
+
+1. Validate everything is in `master` that needs to be released
+2. Update submodules in `pi-image` as PR
+3. Write changelog and update page for website (from diff in PR)
+4. Draft announcement email (containing major fixes in this release and link to docs page)
+5. Announce release on mailing list, leave at least 24 hours for objections / comments
+6. Test the release!
+7. Validate new release is ok, await reviews, merge PR into `pi-image` `master`
+8. Merge blocked docs PRs into `master`
+9. Once CircleCI has finished, copy artifact links into docs page
+10. Merge docs changelog PR, deploy
+11. Send announcement email
