@@ -13,7 +13,7 @@ Read all of this before attempting to do a release!
  - https://github.com/sourcebots/runusb/
  - https://github.com/sourcebots/sb-vision/
 9. Update the `__VERSION__` variable in `robot-api/__init__.py`
-8. Merge blocked docs PRs into `master`
-9. Once CircleCI has finished, copy artifact links into docs page
-10. Merge docs changelog PR, deploy
-11. Send announcement email
+10. Merge blocked docs PRs into `master`
+11. Once CircleCI has finished, copy artifact links into docs page
+12. Merge docs changelog PR, deploy
+13. Send announcement email
