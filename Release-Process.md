@@ -7,6 +7,12 @@ Read all of this before attempting to do a release!
 5. Announce release on mailing list, leave at least 24 hours for objections / comments
 6. Test the release!
 7. Validate new release is ok, await reviews, merge PR into `pi-image` `master`
+8. Bump the version of all repos that use a deb package:
+ - https://github.com/sourcebots/robotd/
+ - https://github.com/sourcebots/robot-api/
+ - https://github.com/sourcebots/runusb/
+ - https://github.com/sourcebots/sb-vision/
+9. Update the `__VERSION__` variable in `robot-api/__init__.py`
 8. Merge blocked docs PRs into `master`
 9. Once CircleCI has finished, copy artifact links into docs page
 10. Merge docs changelog PR, deploy
