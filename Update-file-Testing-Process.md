@@ -1,3 +1,5 @@
+The Update File is a file named `update.tar.xz`, which contain .deb package files which, once plugged into the robot on a USB stick, are automatically installed.
+
 What follows is the process for testing that the update system works:
 
 1. Download an older version of `pi-image.img.xz` (preferably from a link in the docs [update page](docs.sourcebots.co.uk/updates/), and flash a Pi SD Card with it (see [flashing pis](https://docs.sourcebots.co.uk/kit/pi/sd-card).
